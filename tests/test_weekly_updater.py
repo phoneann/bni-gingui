@@ -7,6 +7,7 @@ from __future__ import annotations
 import datetime
 import json
 import pathlib
+import re
 import shutil
 import sys
 import tempfile
@@ -125,11 +126,19 @@ class GinguiWeeklyUpdaterTests(unittest.TestCase):
             shutil.copytree(REPO_ROOT / "docs", docs_copy)
             content_copy.mkdir(parents=True, exist_ok=True)
 
-            ref_dt = datetime.datetime.fromisoformat("2026-11-09T10:00:00+08:00")
-            target_friday = datetime.date(2026, 12, 4)
+            # Pick a Friday after every copied archive; a fixed date eventually
+            # collides with a real card and tests the wrong source/meeting.
+            archive_dates = [datetime.datetime.strptime(value, "%Y%m%d").date()
+                             for value in re.findall(r'id="archive-reel-(\d{8})"',
+                                                     (docs_copy / "videos.html").read_text())]
+            self.assertTrue(archive_dates)
+            target_friday = max(archive_dates) + datetime.timedelta(days=7)
+            target_compact = target_friday.strftime("%Y%m%d")
+            ref_dt = datetime.datetime.combine(target_friday - datetime.timedelta(days=7),
+                                               datetime.time(12), tzinfo=updater.TPE)
 
             # 1. Verify close_expired state passes local hygiene but DOES NOT pass upcoming_speaker_updated
-            updater.apply_close_expired(docs_copy, "2026-11-09")
+            updater.apply_close_expired(docs_copy, ref_dt.date().isoformat())
             status_closed = updater.verify_site_status(
                 docs_dir=docs_copy,
                 content_dir=content_copy,
@@ -142,30 +151,30 @@ class GinguiWeeklyUpdaterTests(unittest.TestCase):
             self.assertEqual(status_closed["verdict"], "blocked_upcoming_speaker_not_updated")
 
             # 2. Apply verified next-week speaker update in isolated temp docs_copy
-            sample_1127 = {
-                "meeting_date": "2026-12-04",
+            sample_source = {
+                "meeting_date": target_friday.isoformat(),
                 "speaker_name": "範例講者",
                 "profession": "企業管理顧問業代表",
                 "company": "金貴範例顧問有限公司",
                 "topic_headline": "跨產業商務引薦的實戰方法",
                 "topic_svg_line1": "跨產業商務引薦",
                 "topic_svg_line2": "從信任到成交的實戰方法",
-                "topic_paragraphs": ["這支影片為 11/27 主講的演講前預告，分享跨業合作標準流程。"],
+                "topic_paragraphs": [f"這支影片為 {target_friday.month}/{target_friday.day} 主講的演講前預告，分享跨業合作標準流程。"],
                 "partners": "會計師、法律顧問、空間設計",
                 "ideal_referral": "台南在地企業負責人",
                 "dream_referral": "跨區連鎖品牌創辦人",
                 "reel_url": "https://www.facebook.com/reel/999888777666555/",
                 "source_post_url": "https://www.facebook.com/reel/999888777666555/",
-                "fetched_at": "2026-11-09T10:00:00+08:00",
+                "fetched_at": ref_dt.isoformat(),
             }
-            (content_copy / "speaker-source-20261204.json").write_text(
-                json.dumps(sample_1127, ensure_ascii=False, indent=2),
+            (content_copy / f"speaker-source-{target_compact}.json").write_text(
+                json.dumps(sample_source, ensure_ascii=False, indent=2),
                 encoding="utf-8",
             )
-            updater.apply_speaker_update(docs_copy, sample_1127, "2026-11-20")
+            updater.apply_speaker_update(docs_copy, sample_source, ref_dt.date().isoformat())
 
             # Verify SVG, index.html, videos.html, join.html, and sitemap.xml
-            self.assertTrue((docs_copy / "assets/photos/focus-20261204.svg").exists())
+            self.assertTrue((docs_copy / f"assets/photos/focus-{target_compact}.svg").exists())
             status_updated = updater.verify_site_status(
                 docs_dir=docs_copy,
                 content_dir=content_copy,
@@ -178,9 +187,9 @@ class GinguiWeeklyUpdaterTests(unittest.TestCase):
             self.assertEqual(status_updated["verdict"], "verified_ok")
 
             # A valid-shaped receipt for another speaker must not turn a stale site green.
-            sample_1127["speaker_name"] = "另一位講者"
-            (content_copy / "speaker-source-20261204.json").write_text(
-                json.dumps(sample_1127, ensure_ascii=False), encoding="utf-8",
+            sample_source["speaker_name"] = "另一位講者"
+            (content_copy / f"speaker-source-{target_compact}.json").write_text(
+                json.dumps(sample_source, ensure_ascii=False), encoding="utf-8",
             )
             mismatch = updater.verify_site_status(
                 docs_dir=docs_copy, content_dir=content_copy, ref_dt=ref_dt,
