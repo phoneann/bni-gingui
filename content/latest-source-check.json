@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-11-27T12:09:55+08:00",
-  "target_friday": "2026-12-04",
+  "checked_at": "2026-12-04T12:11:01+08:00",
+  "target_friday": "2026-12-11",
   "status": "ok_verified_source",
   "blocked": false,
   "source_type": "local_verified_receipt",
-  "source_receipt_path": "content/speaker-source-20261204.json",
-  "speaker_name": "陳宏億",
-  "meeting_date": "2026-12-04",
-  "source_post_url": "https://www.facebook.com/reel/2056461168385443/",
-  "reel_url": "https://www.facebook.com/reel/2056461168385443/",
-  "message": "已取得 2026-12-04（陳宏億）完整驗證來源回執。"
+  "source_receipt_path": "content/speaker-source-20261211.json",
+  "speaker_name": "李員察",
+  "meeting_date": "2026-12-11",
+  "source_post_url": "https://www.facebook.com/reel/4174483082853451/",
+  "reel_url": "https://www.facebook.com/reel/4174483082853451/",
+  "message": "已取得 2026-12-11（李員察）完整驗證來源回執。"
 }
