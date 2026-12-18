@@ -1,13 +1,86 @@
 {
-  "checked_at": "2026-12-11T12:05:46+08:00",
-  "target_friday": "2026-12-18",
-  "status": "ok_verified_source",
-  "blocked": false,
-  "source_type": "local_verified_receipt",
-  "source_receipt_path": "content/speaker-source-20261218.json",
-  "speaker_name": "游雅婷",
-  "meeting_date": "2026-12-18",
-  "source_post_url": "https://www.facebook.com/reel/2301805971219673/",
-  "reel_url": "https://www.facebook.com/reel/2301805971219673/",
-  "message": "已取得 2026-12-18（游雅婷）完整驗證來源回執。"
+  "checked_at": "2026-12-18T12:01:40.347142+08:00",
+  "target_friday": "2026-12-25",
+  "status": "source_not_announced",
+  "blocked": true,
+  "source_receipt_path": null,
+  "message": "Chrome可讀，本次可見近期公告與Reels範圍尚無可信下一場；只關閉12/18過期報名，不假稱已更新。",
+  "classification_basis": "Codex actual cua_repl Chrome observation, not HTTP-only fetch result",
+  "source_observation": {
+    "checked_at": "2026-12-18T12:01:07.787279+08:00",
+    "browser_method": "cua_repl Chrome official profile + Reels + in-profile search",
+    "browser_readable": true,
+    "next_target": "2026-12-25",
+    "classification": "source_not_announced",
+    "scope": "僅本輪可見公告/影片清單，不是全域保證",
+    "recent_post": {
+      "published_at": "2026-12-14T19:33:00+08:00",
+      "meeting_date": "2026-12-18",
+      "speaker": "游雅婷",
+      "company": "靈魂藍圖SPA",
+      "profession": "美體SPA業",
+      "time": "06:30",
+      "venue": "台南BNI菁英會所",
+      "address": "台南市北區文成路781-2號",
+      "fee": "400含早餐",
+      "photo_url": "https://www.facebook.com/photo/?fbid=2071575110354285&set=a.998372997674507"
+    },
+    "same_reel": "https://www.facebook.com/reel/2301805971219673/",
+    "reels_seen": [
+      "1130917003154082",
+      "4174483082853451",
+      "2301805971219673",
+      "2056461168385443",
+      "998310132595935",
+      "1316954077140419",
+      "932669459924273",
+      "1065215876573624",
+      "2871649953207590",
+      "1102941988766977"
+    ],
+    "profile_search": {
+      "query": "12/25",
+      "results": "可見最新12/18公告與2023舊貼文，屬模糊匹配；不視為精確無結果或全域查無"
+    },
+    "next_candidate_reel": null,
+    "video_missing_fields_claimed": false,
+    "conclusion": "本次可見範圍沒有可用下一場公告；不猜下一場日期講者，不斷定取消/休會。"
+  },
+  "http_only_fetch_result": {
+    "checked_at": "2026-12-18T12:01:40+08:00",
+    "target_friday": "2026-12-25",
+    "fanpage_url": "https://www.facebook.com/profile.php?id=100025054496051",
+    "reels_url": "https://www.facebook.com/profile.php?id=100025054496051&sk=reels_tab",
+    "status": "not_checked_http_only",
+    "blocked": true,
+    "source_receipt_path": null,
+    "chrome_readonly_check": {
+      "checked": false,
+      "found_tab": false,
+      "opened_new_tab": false,
+      "url": "",
+      "title": "",
+      "js_error": "",
+      "existing_fb_tabs": [],
+      "body_excerpt_preview": "",
+      "detail": ""
+    },
+    "http_checks": {
+      "fanpage": {
+        "ok": false,
+        "status_code": null,
+        "final_url": null,
+        "login_wall_detected": false,
+        "error": "[Errno 8] nodename nor servname provided, or not known"
+      },
+      "reels": {
+        "ok": false,
+        "status_code": null,
+        "final_url": null,
+        "login_wall_detected": false,
+        "error": "[Errno 8] nodename nor servname provided, or not known"
+      }
+    },
+    "message": "僅做 HTTP 檢查，尚未檢查瀏覽器與影片，不判定登入或未公告。"
+  }
 }
